@@ -262,31 +262,32 @@ function Food({ math, setmath, anytime, setanytime, eat, seteat }) {
                             </div>
                         </div>
                     ) : <div className='carbs3'></div>}
+                    {real && selectMenu === menu && (
+    <div className="warning">
+        <p>本当に削除する？</p>
 
-                    {real && (
-                        <div className="warning">
-                            <p>本当に削除する？</p>
+        <button
+            onClick={() => {
+                setmath(math.filter((item) => item !== selectMenu));
+                setreal(false);
+                setselectMenu(null);
+            }}
+        >
+            削除
+        </button>
 
-                            <button
-                                onClick={() => {
-                                    setmath(math.filter((item) => item !== selectMenu));
-                                    setreal(false);
-                                    setselectMenu(null);
-                                }}
-                            >
-                                削除
-                            </button>
+        <button
+            onClick={() => {
+                setreal(false);
+                setselectMenu(null);
+            }}
+        >
+            いいえ
+        </button>
+    </div>
+)}
 
-                            <button
-                                onClick={() => {
-                                    setreal(false);
-                                    setselectMenu(null);
-                                }}
-                            >
-                                いいえ
-                            </button>
-                        </div>
-                    )}
+                   
                 </div>
             ))}
 
