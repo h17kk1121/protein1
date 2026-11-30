@@ -1,19 +1,19 @@
-import { useState } from 'react';
+function Training({
+    train1,settrain1,
+    train,settrain,
+    todayTrain,settodayTrain,
+    body,setbody,
+    body1,setbody1
+}) {
 
-function Training() {
-    const [train1,settrain1]=useState({name:'',set:'',rep:'',memo:''})
-    const [train,settrain]=useState([])
-    const [memo,setmemo]=useState(false)
-    const [memo1,setmemo1]=useState()
-    const [memo2,setmemo2]=useState(false)
-    const [memo3,setmemo3]=useState(false)
-    const [memo4,setmemo4]=useState(false)
-    const [body,setbody]=useState({wei:'',weipar:'',picture:''})
-    const [body1,setbody1]=useState([])
+    const [memo,setmemo]=useState(false);
+    const [memo2,setmemo2]=useState(false);
+    const [memo3,setmemo3]=useState(false);
+    const [memo4,setmemo4]=useState(false);
 
-    const [todayTrain,settodayTrain]=useState([])
-    const [deleteTarget,setdeleteTarget]=useState(null)
-    const [deleteConfirm,setdeleteConfirm]=useState(false)
+    const [deleteTarget,setdeleteTarget]=useState(null);
+    const [deleteConfirm,setdeleteConfirm]=useState(false);
+
 
     const bodyc=(e)=>{
         const file = e.target.files[0];
@@ -25,11 +25,12 @@ function Training() {
         const reader=new FileReader();
 
         reader.onload=()=>{
-            setbody({...body,picture:reader.result})
+            setbody({...body,picture:reader.result});
         };
 
         reader.readAsDataURL(file);
-    }
+    };
+
 
     return (
         <div>
@@ -56,10 +57,11 @@ function Training() {
 
             <button onClick={()=>{
                 settrain([...train,train1]);
-                settrain1({name:'',set:'',rep:'',memo:''})
+                settrain1({name:'',set:'',rep:'',memo:''});
             }}>
                 保存
             </button>
+
 
             {train.map((tr)=>
                 <div className='menu'>
@@ -67,17 +69,17 @@ function Training() {
                     <p>{tr.name}:{tr.set}:{tr.rep}</p>
 
                     <img
-                        src="\picture\OIP.jpg"
+                        src="/picture/OIP.jpg"
                         alt=""
                         className='memo'
-                        onClick={()=>{setmemo(true),setmemo3(false)}}
+                        onClick={()=>{setmemo(true);setmemo3(false);}}
                     />
 
                     <img
-                        src="\picture\memo-pad_green.png"
+                        src="/picture/memo-pad_green.png"
                         alt=""
                         className='memo'
-                        onClick={()=>{setmemo2(true),setmemo4(false)}}
+                        onClick={()=>{setmemo2(true);setmemo4(false);}}
                     />
 
                     <img
@@ -90,35 +92,47 @@ function Training() {
                         }}
                     />
 
+
                     {memo &&
                         <div className={memo3 ?'memoc':'memo1'}>
+
                             <p className='memo2'>メモ</p>
 
                             <input
                                 className='memo2'
                                 type="text"
-                                value={tr.memo}
+                                value={tr.memo || ''}
                                 onChange={(e) => settrain(
                                     train.map((tr1) =>
-                                        tr.name==tr1.name
+                                        tr === tr1
                                             ? { ...tr1, memo: e.target.value }
                                             : tr1
                                     )
                                 )}
                             />
 
-                            <button onClick={()=>setmemo3(true)}>保存</button>
+                            <button onClick={()=>setmemo3(true)}>
+                                保存
+                            </button>
+
                         </div>
                     }
 
+
                     {memo2 &&
                         <div className={memo4? 'memoc':'memo1'}>
+
                             <p className='memo2'>
-                                {train.map((tr1)=>tr.name==tr1.name && <p>{tr1.memo}</p>)}
-                                <button onClick={()=>setmemo4(true)}>閉じる</button>
+                                {tr.memo}
                             </p>
+
+                            <button onClick={()=>setmemo4(true)}>
+                                閉じる
+                            </button>
+
                         </div>
                     }
+
 
                     <input
                         type="checkbox"
@@ -130,10 +144,7 @@ function Training() {
                         )}
                         onChange={(e) => {
                             if (e.target.checked) {
-                                settodayTrain([
-                                    ...todayTrain,
-                                    tr
-                                ]);
+                                settodayTrain([...todayTrain,tr]);
                             } else {
                                 settodayTrain(
                                     todayTrain.filter(
@@ -149,14 +160,20 @@ function Training() {
                         }}
                     />
 
+
                     {deleteConfirm && deleteTarget === tr && (
                         <div className="warning">
+
                             <p>本当に削除する？</p>
 
                             <button
                                 onClick={() => {
                                     settrain(train.filter((item) => item !== deleteTarget));
-                                    settodayTrain(todayTrain.filter((item) => item !== deleteTarget));
+
+                                    settodayTrain(
+                                        todayTrain.filter((item) => item !== deleteTarget)
+                                    );
+
                                     setdeleteConfirm(false);
                                     setdeleteTarget(null);
                                 }}
@@ -172,23 +189,23 @@ function Training() {
                             >
                                 いいえ
                             </button>
+
                         </div>
                     )}
 
                 </div>
             )}
 
+
             <h2>本日のトレーニング</h2>
 
             {todayTrain.map((tr) =>
                 <div>
                     <p>{tr.name}:{tr.set}:{tr.rep}</p>
-                        
                 </div>
-         
-            )} 
-                <button onClick>保存</button>
-        
+            )}
+
+
             <h2>体の変化</h2>
 
             <input
@@ -203,22 +220,35 @@ function Training() {
                 onChange={(e)=>setbody({...body,weipar:e.target.value})}
             />
 
-            <input type="file" onChange={bodyc}/>
+            <input
+                type="file"
+                onChange={bodyc}
+            />
 
             <button onClick={()=>{
                 setbody1([...body1,body]);
-                setbody({wei:'',weipar:'',picture:''})
+                setbody({wei:'',weipar:'',picture:''});
             }}>
                 保存
             </button>
 
+
             <div className='body1'>
+
                 {body1.map((e)=>
                     <div className='body2'>
+
                         <p>{e.wei}:{e.weipar}</p>
-                        <img src={e.picture} id='body' alt="" />
+
+                        <img
+                            src={e.picture}
+                            id='body'
+                            alt=""
+                        />
+
                     </div>
                 )}
+
             </div>
 
         </div>
