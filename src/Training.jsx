@@ -1,3 +1,4 @@
+import { useState } from 'react';
 function Training({
     train1,settrain1,
     train,settrain,
